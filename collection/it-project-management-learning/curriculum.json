@@ -1,0 +1,320 @@
+{
+  "repo": "it-project-management-learning",
+  "title": "IT Project Management",
+  "brand": "IT Projects",
+  "intro": "Plan and govern an IT delivery project, manage risks and practise a service handover with realistic schedule and cost exercises.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Project initiation",
+      "slug": "week-01-project-initiation",
+      "skills": [
+        {
+          "name": "Business case",
+          "definition": "Justification for investing in a change and continuing it.",
+          "example": "Expected savings are compared with setup costs and continuing support"
+        },
+        {
+          "name": "Sponsor",
+          "definition": "Senior owner of support and direction for the initiative.",
+          "example": "A senior leader secures funding and resolves priorities"
+        },
+        {
+          "name": "Project charter",
+          "definition": "Concise agreement on purpose, scope, authority and success measures.",
+          "example": "A one-page agreement names the project lead and launch objective"
+        }
+      ],
+      "case": "A migration begins without agreement on which systems must move.",
+      "diagnosis": "A broad ambition does not define a finish line. Specify scope, accountable decisions and measurable acceptance.",
+      "task": "Write a charter for moving two internal applications within eight weeks.",
+      "solution": "Name the sponsor and delivery lead, list the two systems, exclude unrelated upgrades and require restored service, data checks and signed support handover."
+    },
+    {
+      "week": 2,
+      "title": "Scope and deliverables",
+      "slug": "week-02-scope-and-deliverables",
+      "skills": [
+        {
+          "name": "Deliverable",
+          "definition": "A verifiable output produced by the project.",
+          "example": "A tested restore procedure is handed to support"
+        },
+        {
+          "name": "Work breakdown structure",
+          "definition": "Hierarchical decomposition of scope into manageable work.",
+          "example": "Migration is divided into preparation, transfer and verification packages"
+        },
+        {
+          "name": "Scope baseline",
+          "definition": "Approved reference against which proposed changes are compared.",
+          "example": "The approved scope excludes reporting changes until a later release"
+        }
+      ],
+      "case": "An engineer finishes infrastructure but training and support documents have no owners.",
+      "diagnosis": "Technical deployment is only one output. Missing operational work threatens acceptance.",
+      "task": "Break a service launch into five work packages and identify completion evidence.",
+      "solution": "Use environment, migration, verification, training and handover. Attach a responsible owner and a testable output to each, including support acceptance."
+    },
+    {
+      "week": 3,
+      "title": "Estimating effort",
+      "slug": "week-03-estimating-effort",
+      "skills": [
+        {
+          "name": "Effort",
+          "definition": "Total labour required, usually measured in person-hours or person-days.",
+          "example": "The task needs twelve hours of engineering labour"
+        },
+        {
+          "name": "Duration",
+          "definition": "Elapsed time between start and finish.",
+          "example": "Work begins Monday morning and ends Friday afternoon"
+        },
+        {
+          "name": "Capacity",
+          "definition": "Work a team can realistically perform during a period.",
+          "example": "The engineers can provide fourteen person-days after support duties"
+        }
+      ],
+      "case": "Two engineers have ten working days each and spend 30% on support.",
+      "diagnosis": "Twenty gross person-days become fourteen planned delivery days. Sequential tasks can still extend elapsed time.",
+      "task": "Assess a sixteen-person-day commitment and propose a response.",
+      "solution": "There is a two-person-day gap before uncertainty. Negotiate scope or timing and check whether another engineer can work independently before assuming added capacity helps."
+    },
+    {
+      "week": 4,
+      "title": "Scheduling and critical paths",
+      "slug": "week-04-scheduling-and-critical-paths",
+      "skills": [
+        {
+          "name": "Predecessor",
+          "definition": "A task that constrains another activity’s start or completion.",
+          "example": "Data validation must finish before publication begins"
+        },
+        {
+          "name": "Critical path",
+          "definition": "Longest dependency path determining earliest completion under the model.",
+          "example": "The longest dependent sequence sets an eight-day finish"
+        },
+        {
+          "name": "Float",
+          "definition": "Delay a task can absorb without moving a specified milestone.",
+          "example": "Training preparation can slip two days without moving the launch"
+        }
+      ],
+      "case": "Design takes two days. Build takes five and training preparation three in parallel after design. Launch needs both and one more day.",
+      "diagnosis": "The build branch determines completion after eight days. Training preparation has two days of float.",
+      "task": "Calculate the effect of training preparation increasing to six days.",
+      "solution": "The training branch becomes critical. Completion moves to day nine. Communicate the one-day impact and reassess shared resource constraints."
+    },
+    {
+      "week": 5,
+      "title": "Risk and issue management",
+      "slug": "week-05-risk-and-issue-management",
+      "skills": [
+        {
+          "name": "Risk",
+          "definition": "Uncertain event that could affect objectives.",
+          "example": "A supplier might miss Friday’s delivery"
+        },
+        {
+          "name": "Issue",
+          "definition": "A current problem requiring action.",
+          "example": "Friday has passed and the equipment is absent"
+        },
+        {
+          "name": "Contingency",
+          "definition": "Pre-agreed response used if a specified event occurs.",
+          "example": "The team will use the test environment if the supplier misses Friday"
+        }
+      ],
+      "case": "A supplier may deliver late. Two days later the promised delivery date passes.",
+      "diagnosis": "The potential delay has become an issue. Update impact, owner and action rather than leaving it as an uncertain risk.",
+      "task": "Create the original risk entry and the later issue entry.",
+      "solution": "Assign a supplier owner, track a confirmation deadline and prepare an alternative environment. Once late, activate the fallback, record schedule impact and escalate as agreed."
+    },
+    {
+      "week": 6,
+      "title": "Budget control",
+      "slug": "week-06-budget-control",
+      "skills": [
+        {
+          "name": "Planned value",
+          "definition": "Budgeted value of work expected by the reporting date.",
+          "example": "The baseline schedules £12,000 of work by today"
+        },
+        {
+          "name": "Earned value",
+          "definition": "Budgeted value of work actually completed.",
+          "example": "Completed items have an approved budget value of £9,000"
+        },
+        {
+          "name": "Actual cost",
+          "definition": "Amount spent on the work performed.",
+          "example": "Invoices and timesheets show £10,000 spent"
+        }
+      ],
+      "case": "Planned value is £12,000, earned value £9,000 and actual cost £10,000.",
+      "diagnosis": "Completed work is £3,000 below planned value and cost £1,000 more than its budgeted value.",
+      "task": "Calculate cost and schedule performance indices and explain their meaning.",
+      "solution": "CPI is 9,000/10,000 or 0.90. SPI is 9,000/12,000 or 0.75. Investigate drivers before extrapolating. SPI does not directly specify days late."
+    },
+    {
+      "week": 7,
+      "title": "Scrum delivery",
+      "slug": "week-07-scrum-delivery",
+      "skills": [
+        {
+          "name": "Product Goal",
+          "definition": "Longer-term objective guiding product work.",
+          "example": "The team aims to make self-service booking accessible to every customer"
+        },
+        {
+          "name": "Sprint Goal",
+          "definition": "Single objective providing focus for a Sprint.",
+          "example": "This iteration should let a returning customer cancel a booking"
+        },
+        {
+          "name": "Definition of Done",
+          "definition": "Shared quality standard that work must satisfy to form part of an Increment.",
+          "example": "Each included change must pass the agreed integration checks"
+        }
+      ],
+      "case": "Four items are coded but two lack required integration checks.",
+      "diagnosis": "Only items meeting the quality standard can count as Done. Assess whether the completed work achieves the Sprint Goal.",
+      "task": "Prepare a Sprint Review discussion for a booking feature with incomplete notifications.",
+      "solution": "Demonstrate verified booking behaviour, make the notification gap visible, gather feedback and adapt the backlog. Avoid presenting unverified work as a finished capability."
+    },
+    {
+      "week": 8,
+      "title": "PRINCE2 governance concepts",
+      "slug": "week-08-prince2-governance-concepts",
+      "skills": [
+        {
+          "name": "Management stage",
+          "definition": "A section of delivery managed against an approved plan.",
+          "example": "Delivery is divided into separately authorised sections of work"
+        },
+        {
+          "name": "Tolerance",
+          "definition": "Agreed freedom to vary a target within stated boundaries.",
+          "example": "The lead can manage spend within five percent of the plan"
+        },
+        {
+          "name": "Exception",
+          "definition": "Forecast breach of an agreed tolerance requiring a decision at the appropriate level.",
+          "example": "A forecast exceeds the delegated budget boundary"
+        }
+      ],
+      "case": "A stage budget is £20,000 with 5% upper tolerance. Forecast cost reaches £21,500.",
+      "diagnosis": "The upper limit is £21,000. The forecast exceeds it by £500 even before the money is spent.",
+      "task": "Write a short exception report with two options.",
+      "solution": "Show the £1,500 forecast over baseline and £500 tolerance breach. Compare deferring optional work with approving extra funding. Identify the decision authority and deadline."
+    },
+    {
+      "week": 9,
+      "title": "Change control",
+      "slug": "week-09-change-control",
+      "skills": [
+        {
+          "name": "Change request",
+          "definition": "A recorded proposal to modify agreed scope or constraints.",
+          "example": "The sponsor formally asks to add a dashboard"
+        },
+        {
+          "name": "Impact analysis",
+          "definition": "Assessment of consequences for time, cost, risk and benefits.",
+          "example": "The team estimates the extra testing, training and cost"
+        },
+        {
+          "name": "Decision log",
+          "definition": "A record of decisions, rationale, authority and timing.",
+          "example": "A register records who deferred the dashboard and why"
+        }
+      ],
+      "case": "A sponsor requests a reporting dashboard a week before migration.",
+      "diagnosis": "An apparently small feature can add data access, testing and training work. Estimate the complete impact.",
+      "task": "Prepare alternatives for inclusion now, a later phase or a smaller report.",
+      "solution": "Compare migration risk and benefit for each option. Document the chosen scope and owner. Update baselines only after approval and communicate the decision."
+    },
+    {
+      "week": 10,
+      "title": "ITIL service operations",
+      "slug": "week-10-itil-service-operations",
+      "skills": [
+        {
+          "name": "Incident",
+          "definition": "An unplanned interruption or degradation of a service.",
+          "example": "Customers suddenly cannot sign in"
+        },
+        {
+          "name": "Problem",
+          "definition": "A cause or possible cause of incidents.",
+          "example": "A recurring configuration fault is investigated across several outages"
+        },
+        {
+          "name": "Service request",
+          "definition": "A predefined user request for an agreed service action.",
+          "example": "A manager requests an approved starter account"
+        }
+      ],
+      "case": "Staff cannot sign in after launch. Several also ask for new accounts.",
+      "diagnosis": "Restore sign-in through incident handling. Treat account creation separately. Investigate repeated failures through problem management.",
+      "task": "Classify a new starter request, a login outage and investigation of recurring outages.",
+      "solution": "Route the starter through request fulfilment, coordinate restoration as an incident and track the underlying cause through a problem record linked to affected incidents."
+    },
+    {
+      "week": 11,
+      "title": "Deployment and handover",
+      "slug": "week-11-deployment-and-handover",
+      "skills": [
+        {
+          "name": "Cutover",
+          "definition": "Controlled transition from the old service to the replacement.",
+          "example": "Customer traffic moves to the replacement environment"
+        },
+        {
+          "name": "Rollback trigger",
+          "definition": "Condition that prompts a planned return to the earlier state.",
+          "example": "A failed validation at the decision deadline initiates recovery"
+        },
+        {
+          "name": "Hypercare",
+          "definition": "Time-limited enhanced support immediately following release.",
+          "example": "Extra engineers support users during the first week after launch"
+        }
+      ],
+      "case": "A migration window lasts 120 minutes. Validation takes 20 minutes and rollback requires 30.",
+      "diagnosis": "A decision at minute 100 leaves insufficient recovery time. Set the decision deadline before the reserve is consumed.",
+      "task": "Determine the latest rollback decision and latest validation start without extra buffer.",
+      "solution": "Decide by minute 90 and begin validation by minute 70. Plan earlier internal checkpoints, assign authority and verify the support rota."
+    },
+    {
+      "week": 12,
+      "title": "Project closure and benefits",
+      "slug": "week-12-project-closure-and-benefits",
+      "skills": [
+        {
+          "name": "Acceptance",
+          "definition": "Confirmation that deliverables satisfy agreed criteria.",
+          "example": "The customer confirms the agreed outputs meet the criteria"
+        },
+        {
+          "name": "Lessons learned",
+          "definition": "Evidence-based observations for improving later work.",
+          "example": "The team records how a rehearsal exposed a missing approval step"
+        },
+        {
+          "name": "Benefits review",
+          "definition": "A post-delivery assessment of whether expected improvements occurred.",
+          "example": "Operations compares real processing times with the expected saving"
+        }
+      ],
+      "case": "The service launched on budget but average processing time fell from 10 to 9 minutes against a 7-minute target.",
+      "diagnosis": "Delivery success and benefit realisation differ. One minute of the intended three-minute reduction has been achieved.",
+      "task": "Prepare a closure memo with outstanding actions and a future review.",
+      "solution": "Record formal acceptance status and residual issues. Report one-third of the intended reduction. Assign an operational owner to study adoption and remeasure comparable cases after support changes."
+    }
+  ]
+}

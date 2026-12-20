@@ -1,0 +1,320 @@
+{
+  "repo": "technical-english-learning",
+  "title": "Technical English",
+  "brand": "Technical English",
+  "intro": "Practise clear workplace English through support tickets, emails, meetings, technical documentation and interview answers.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Explaining technical ideas",
+      "slug": "week-01-explaining-technical-ideas",
+      "skills": [
+        {
+          "name": "Audience",
+          "definition": "The readers or listeners whose knowledge shapes the explanation.",
+          "example": "A shopper needs a different explanation from an engineer"
+        },
+        {
+          "name": "Plain English",
+          "definition": "Familiar precise language that keeps the necessary meaning.",
+          "example": "The page is showing an earlier price."
+        },
+        {
+          "name": "Analogy",
+          "definition": "A comparison that explains an unfamiliar idea through a familiar one.",
+          "example": "A cache works like keeping a frequently used book on your desk."
+        }
+      ],
+      "case": "A colleague says the cache invalidation strategy is suboptimal. A customer wants to know why yesterday’s price appears.",
+      "diagnosis": "The customer needs the effect, the next action and the limit of the explanation. Internal terminology can wait.",
+      "task": "Rewrite the message for a shopper and for an engineer.",
+      "solution": "Shopper — The page may still show an earlier price. Please check the final price before confirming. Engineer — Compare the cached price with the database and check when the entry expires."
+    },
+    {
+      "week": 2,
+      "title": "Writing support tickets",
+      "slug": "week-02-writing-support-tickets",
+      "skills": [
+        {
+          "name": "Subject line",
+          "definition": "A brief summary identifying the affected action and symptom.",
+          "example": "Receipt download fails for invoice A42"
+        },
+        {
+          "name": "Expected behaviour",
+          "definition": "What the agreed workflow should produce.",
+          "example": "Selecting Export should download a PDF."
+        },
+        {
+          "name": "Actual behaviour",
+          "definition": "What the reporter directly observed.",
+          "example": "Selecting Export showed an error at 14:05."
+        }
+      ],
+      "case": "A ticket says the website is broken. Only PDF export fails on one invoice.",
+      "diagnosis": "The original wording suggests a wider outage than the evidence supports. Narrow the scope and include a repeatable path.",
+      "task": "Write a subject and three sentences using fictional invoice A42.",
+      "solution": "PDF export fails for invoice A42. I opened A42 and selected Export PDF. I expected a download, but the page showed an error. Export still works for A41."
+    },
+    {
+      "week": 3,
+      "title": "Requests and follow-ups",
+      "slug": "week-03-requests-and-follow-ups",
+      "skills": [
+        {
+          "name": "Action request",
+          "definition": "A specific task the recipient can complete.",
+          "example": "Could you confirm the rollback steps?"
+        },
+        {
+          "name": "Deadline",
+          "definition": "The time by which a response or action is needed.",
+          "example": "Please reply by Thursday at 15:00 UK time."
+        },
+        {
+          "name": "Rationale",
+          "definition": "The reason an action matters to the recipient or team.",
+          "example": "Your decision will let us prepare Friday’s rehearsal."
+        }
+      ],
+      "case": "An email reads Please look at this ASAP. The recipient cannot tell what decision is needed.",
+      "diagnosis": "A useful request names the document, the decision and the effect of delay. Specify the timezone for a distributed team.",
+      "task": "Ask a reviewer to approve or amend a release checklist by Thursday.",
+      "solution": "Could you review the rollback section of the release checklist by 15:00 UK time on Thursday? Please approve it or add corrections so we can finish Friday’s rehearsal."
+    },
+    {
+      "week": 4,
+      "title": "Stand-ups and blockers",
+      "slug": "week-04-stand-ups-and-blockers",
+      "skills": [
+        {
+          "name": "Progress",
+          "definition": "A completed outcome since the last update.",
+          "example": "The booking tests now pass locally."
+        },
+        {
+          "name": "Blocker",
+          "definition": "A specific obstacle preventing the next useful action.",
+          "example": "I cannot reach staging until access is approved."
+        },
+        {
+          "name": "Next step",
+          "definition": "The immediate action that moves work forward.",
+          "example": "I’ll prepare the remaining test records this afternoon."
+        }
+      ],
+      "case": "A stand-up update says I worked on the API all day and I am still working on it.",
+      "diagnosis": "Duration alone does not tell colleagues what changed or how to help. State an observable result.",
+      "task": "Give a 30-second update about tests passing locally while staging access is pending.",
+      "solution": "The booking tests pass locally. I’m waiting for staging access before I can check the payment flow. Could the environment owner confirm access today? I’ll prepare the remaining test data meanwhile."
+    },
+    {
+      "week": 5,
+      "title": "Clarifying requirements",
+      "slug": "week-05-clarifying-requirements",
+      "skills": [
+        {
+          "name": "Open question",
+          "definition": "A prompt inviting explanation of a need or process.",
+          "example": "How do you use the report each morning?"
+        },
+        {
+          "name": "Closed question",
+          "definition": "A focused check of a particular interpretation.",
+          "example": "Would five seconds meet the agreed target?"
+        },
+        {
+          "name": "Paraphrase",
+          "definition": "A restatement used to confirm shared understanding.",
+          "example": "So the timer should stop when the totals appear."
+        }
+      ],
+      "case": "A client requests a fast report but gives no timing or workload.",
+      "diagnosis": "Start with the decision the report supports. Then agree what users measure and when timing begins.",
+      "task": "Write a discovery question, a confirmation question and a summary.",
+      "solution": "How do you use the report each morning? Would a five-second load for a month of data meet that need? My understanding is that timing starts when you select Run and ends when the totals appear."
+    },
+    {
+      "week": 6,
+      "title": "Meetings and decisions",
+      "slug": "week-06-meetings-and-decisions",
+      "skills": [
+        {
+          "name": "Agenda",
+          "definition": "Topics ordered around the decisions participants need to make.",
+          "example": "Today we need to decide the release date and support cover."
+        },
+        {
+          "name": "Action item",
+          "definition": "A specific follow-up assigned to an owner.",
+          "example": "Alex will circulate the test results by Thursday."
+        },
+        {
+          "name": "Minutes",
+          "definition": "A record of decisions, open questions and responsibilities.",
+          "example": "The written record lists last week’s decisions and assigned work."
+        }
+      ],
+      "case": "A meeting ends with We should probably test the migration soon.",
+      "diagnosis": "The statement leaves responsibility, timing and success undefined. Confirm those details before closing.",
+      "task": "Write a meeting note for a rehearsal owned by Alex before Friday.",
+      "solution": "Decision — Rehearse the migration in staging. Alex will run the restore and share timings by Thursday afternoon. The team will decide on Friday whether the recovery window is sufficient."
+    },
+    {
+      "week": 7,
+      "title": "Code review communication",
+      "slug": "week-07-code-review-communication",
+      "skills": [
+        {
+          "name": "Observation",
+          "definition": "A factual description of the change or current behaviour.",
+          "example": "The loop makes one request per order."
+        },
+        {
+          "name": "Impact",
+          "definition": "Consequence of that behaviour for a user or system.",
+          "example": "A hundred orders could trigger a hundred calls."
+        },
+        {
+          "name": "Suggestion",
+          "definition": "A specific potential improvement offered for discussion.",
+          "example": "Could we compare a batch lookup with the current approach?"
+        }
+      ],
+      "case": "A reviewer writes This code is bad about a loop that queries the database once per row.",
+      "diagnosis": "The judgement gives no technical reason or testable improvement. Describe the repeated work and its effect.",
+      "task": "Write a constructive comment asking for a performance check.",
+      "solution": "This loop makes one query per order. A page with 100 orders could therefore make 100 calls. Could we fetch the rows together and compare query counts for the same fixture?"
+    },
+    {
+      "week": 8,
+      "title": "Incident updates",
+      "slug": "week-08-incident-updates",
+      "skills": [
+        {
+          "name": "Confirmed impact",
+          "definition": "Observed effect on a defined set of users or operations.",
+          "example": "Eight percent of checkouts returned errors at 09:10."
+        },
+        {
+          "name": "Hypothesis",
+          "definition": "A possible explanation still being tested.",
+          "example": "The latest deployment may be related to the failures."
+        },
+        {
+          "name": "Update cadence",
+          "definition": "The agreed interval or next time for further communication.",
+          "example": "We’ll report back at 09:30 UK time."
+        }
+      ],
+      "case": "At 09:10 checkout errors reach 8%. A deployment occurred at 09:00. The cause is unknown.",
+      "diagnosis": "The sequence justifies checking the release but does not prove it caused the errors. State what is being investigated.",
+      "task": "Write an external update with a next update time and no unsupported cause.",
+      "solution": "Some customers are unable to complete checkout. We’re investigating the increased errors and checking recent changes. We’ll share another update by 09:30 UK time."
+    },
+    {
+      "week": 9,
+      "title": "Documentation and instructions",
+      "slug": "week-09-documentation-and-instructions",
+      "skills": [
+        {
+          "name": "Prerequisite",
+          "definition": "Something the reader needs before beginning a procedure.",
+          "example": "Install Python before starting the exercise."
+        },
+        {
+          "name": "Imperative",
+          "definition": "A direct instruction beginning with an action verb.",
+          "example": "Open the project directory."
+        },
+        {
+          "name": "Verification step",
+          "definition": "A check confirming an instruction produced the intended result.",
+          "example": "Check that the final line says OK and three tests ran."
+        }
+      ],
+      "case": "A setup guide says Run the project without naming the directory or expected output.",
+      "diagnosis": "Readers need a starting location, the exact action and a way to know whether it succeeded.",
+      "task": "Write instructions for a fictional Python project with a test suite.",
+      "solution": "Install Python 3 and open the project root containing test_app.py. Run python3 -m unittest -v. Check that the expected tests ran and the final result is OK. If zero tests ran, confirm the folder."
+    },
+    {
+      "week": 10,
+      "title": "Technical presentations",
+      "slug": "week-10-technical-presentations",
+      "skills": [
+        {
+          "name": "Signposting",
+          "definition": "Language that tells listeners where the explanation is going.",
+          "example": "First I’ll describe the delay, then I’ll show the pilot results."
+        },
+        {
+          "name": "Trade-off",
+          "definition": "A benefit considered alongside its cost or limitation.",
+          "example": "The faster build needs additional storage."
+        },
+        {
+          "name": "Takeaway",
+          "definition": "The single point listeners should remember or act on.",
+          "example": "The main decision today is whether to extend the pilot."
+        }
+      ],
+      "case": "A presentation lists five tools without explaining why the team should change anything.",
+      "diagnosis": "Lead with a problem the audience recognises, show evidence and connect the proposal to a decision.",
+      "task": "Present a pilot that cut build time from ten to six minutes but needs extra storage.",
+      "solution": "Builds fell from ten minutes to six in the pilot, a 40% reduction. The cache uses additional storage. I recommend a two-week trial measuring both build time and cost before wider adoption."
+    },
+    {
+      "week": 11,
+      "title": "Behavioural interviews",
+      "slug": "week-11-behavioural-interviews",
+      "skills": [
+        {
+          "name": "Situation",
+          "definition": "Brief context establishing the problem and why it mattered.",
+          "example": "On our final project the same tests gave different results between machines."
+        },
+        {
+          "name": "Action",
+          "definition": "Specific work personally performed by the candidate.",
+          "example": "I compared both environments and pinned the dependency."
+        },
+        {
+          "name": "Result",
+          "definition": "Observed outcome with evidence or an honest limitation.",
+          "example": "The next ten runs passed consistently."
+        }
+      ],
+      "case": "A candidate says We fixed everything quickly without identifying their contribution.",
+      "diagnosis": "Separate team context from personal work. Add the task, a decision and the evidence of improvement. Use only real experience in your own answer.",
+      "task": "Turn a genuine project into a STAR answer with one sentence each for situation, task, action and result.",
+      "solution": "Practise with this fictional structure. Test runs were inconsistent. I needed to isolate the cause. I compared environments and pinned the test dependency. The next ten runs passed. Replace every detail with your own evidence."
+    },
+    {
+      "week": 12,
+      "title": "Final interview and handover",
+      "slug": "week-12-final-interview-and-handover",
+      "skills": [
+        {
+          "name": "Executive summary",
+          "definition": "A concise account of the outcome, risk and decision needed.",
+          "example": "The rehearsal overran and we need a go-live decision."
+        },
+        {
+          "name": "Handover",
+          "definition": "Transfer of responsibility with enough context for the next person to act.",
+          "example": "The next engineer receives logs, current status and the next test."
+        },
+        {
+          "name": "Escalation",
+          "definition": "Bringing a decision or problem to someone with the authority or expertise to resolve it.",
+          "example": "The release lead needs to approve a revised window."
+        }
+      ],
+      "case": "A migration rehearsal finished in 52 minutes against a 45-minute limit. Seven minutes were spent waiting for approval.",
+      "diagnosis": "The delay equals the overrun but removing it would leave no margin. Present the risk and ask for a decision.",
+      "task": "Write a manager update, an engineer handover and a one-minute spoken recommendation.",
+      "solution": "Manager — The rehearsal exceeded our limit by seven minutes. Engineer — Record approval timing and retest the recovery steps. Recommendation — Assign an available approver and repeat the rehearsal with a safety margin before launch."
+    }
+  ]
+}

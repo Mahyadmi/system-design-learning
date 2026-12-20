@@ -1,0 +1,320 @@
+{
+  "repo": "business-analysis-learning",
+  "title": "Business Analysis",
+  "brand": "Business Analysis",
+  "intro": "Take a service improvement from discovery to acceptance using interviews, process maps, requirements and a prioritised backlog.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Problem framing",
+      "slug": "week-01-problem-framing",
+      "skills": [
+        {
+          "name": "Problem statement",
+          "definition": "A description of an observed difficulty, affected users and impact.",
+          "example": "Customers wait twenty minutes for routine help"
+        },
+        {
+          "name": "Outcome",
+          "definition": "A measurable change in user or organisational results.",
+          "example": "Median resolution time falls to under ten minutes"
+        },
+        {
+          "name": "Assumption",
+          "definition": "An unverified belief that influences a decision.",
+          "example": "The team believes automated answers will reduce the queue"
+        }
+      ],
+      "case": "Management asks for a chatbot because callers wait 20 minutes.",
+      "diagnosis": "The wait is observed. Believing a chatbot will reduce it is an assumption. Identify the reasons people call first.",
+      "task": "Rewrite the request as a problem and define one success measure.",
+      "solution": "Callers wait 20 minutes for routine booking help. Reduce median time to resolution while monitoring repeat calls. Compare channels before committing to a solution."
+    },
+    {
+      "week": 2,
+      "title": "Stakeholder mapping",
+      "slug": "week-02-stakeholder-mapping",
+      "skills": [
+        {
+          "name": "Stakeholder",
+          "definition": "A person or group affected by or able to influence a change.",
+          "example": "Night-shift staff will use the revised process"
+        },
+        {
+          "name": "Decision authority",
+          "definition": "Responsibility for approving a particular choice.",
+          "example": "The service owner can approve the launch scope"
+        },
+        {
+          "name": "Engagement plan",
+          "definition": "A schedule for involving people at relevant decisions.",
+          "example": "The analyst schedules interviews before the design decision"
+        }
+      ],
+      "case": "A process is approved by management but the night team cannot use it.",
+      "diagnosis": "Approval did not establish coverage of all operating contexts. Shift workers hold information missed in daytime workshops.",
+      "task": "Map customers, operations, support and sponsor to decisions and evidence.",
+      "solution": "Ask customers about completion barriers, observe both shifts, involve support in exceptions and ask the sponsor to resolve scope and funding choices."
+    },
+    {
+      "week": 3,
+      "title": "Discovery interviews",
+      "slug": "week-03-discovery-interviews",
+      "skills": [
+        {
+          "name": "Open question",
+          "definition": "A prompt inviting a participant to explain an experience in their own words.",
+          "example": "Walk me through your most recent booking attempt."
+        },
+        {
+          "name": "Observation",
+          "definition": "Recorded behaviour distinguishable from the researcher’s interpretation.",
+          "example": "The participant paused on the payment page for 35 seconds."
+        },
+        {
+          "name": "Probe",
+          "definition": "A follow-up exploring a detail without supplying the answer.",
+          "example": "What happened immediately after you selected Continue?"
+        }
+      ],
+      "case": "A survey asks whether users love the new faster form. Responses are positive but abandonment persists.",
+      "diagnosis": "The question suggests both the answer and a performance claim. Observe a recent attempt and investigate where it stopped.",
+      "task": "Write three neutral prompts for someone who abandoned a booking.",
+      "solution": "Ask what they were trying to do, what happened at the last step and what they did afterwards. Keep observed behaviour separate from inferred motives."
+    },
+    {
+      "week": 4,
+      "title": "Process mapping",
+      "slug": "week-04-process-mapping",
+      "skills": [
+        {
+          "name": "As-is map",
+          "definition": "Representation of how work currently happens including exceptions.",
+          "example": "A diagram shows the actual queue and manual approval step"
+        },
+        {
+          "name": "Swimlane",
+          "definition": "Grouping of process steps by responsible role or system.",
+          "example": "A separate horizontal band contains all reviewer tasks"
+        },
+        {
+          "name": "Handoff",
+          "definition": "Transfer of work or information between participants.",
+          "example": "An agent transfers the completed application to finance"
+        }
+      ],
+      "case": "Staff spend 4 minutes entering a booking and 6 minutes reviewing it. The review queue adds 80 minutes.",
+      "diagnosis": "Total elapsed time is 90 minutes. Automating all entry saves at most four minutes under these assumptions.",
+      "task": "Draw the current process and propose a test for reducing delay.",
+      "solution": "Use customer, agent and reviewer lanes. Timestamp submission and review start. Trial more frequent review windows and compare wait and error rates."
+    },
+    {
+      "week": 5,
+      "title": "BPMN and exceptions",
+      "slug": "week-05-bpmn-and-exceptions",
+      "skills": [
+        {
+          "name": "Start event",
+          "definition": "Trigger that begins a process instance.",
+          "example": "A new refund request begins the workflow"
+        },
+        {
+          "name": "Exclusive gateway",
+          "definition": "A decision where one outgoing route is selected.",
+          "example": "A decision sends each request down either approved or rejected routes"
+        },
+        {
+          "name": "Parallel gateway",
+          "definition": "A split into concurrent paths or a join waiting for required parallel flows.",
+          "example": "Two required tasks begin independently after approval"
+        }
+      ],
+      "case": "An approved refund needs a receipt and an accounting update. Rejected requests need a reason only.",
+      "diagnosis": "An exclusive decision separates approval from rejection. Only the approved branch should create the two parallel tasks.",
+      "task": "Sketch the split, join and end conditions.",
+      "solution": "Route rejected cases directly to a reason and end. Split approved work into receipt and accounting, join both before completion and specify a retry path."
+    },
+    {
+      "week": 6,
+      "title": "Requirements engineering",
+      "slug": "week-06-requirements-engineering",
+      "skills": [
+        {
+          "name": "Business requirement",
+          "definition": "Outcome the organisation expects from the change.",
+          "example": "Reduce repeated confirmation enquiries"
+        },
+        {
+          "name": "Functional requirement",
+          "definition": "Behaviour the solution must provide.",
+          "example": "The application must issue a reference after submission"
+        },
+        {
+          "name": "Non-functional requirement",
+          "definition": "Measurable quality or operational constraint.",
+          "example": "95% of confirmations arrive within two seconds under agreed load"
+        }
+      ],
+      "case": "A sponsor asks for a quick, reliable confirmation service.",
+      "diagnosis": "Quick needs a boundary and load condition. Reliability needs a measurable successful outcome and time window.",
+      "task": "Write one requirement at each level for reducing confirmation calls.",
+      "solution": "Reduce repeat enquiries, provide a retrievable confirmation reference and return it within two seconds for 95% of requests at the agreed load."
+    },
+    {
+      "week": 7,
+      "title": "User stories and acceptance",
+      "slug": "week-07-user-stories-and-acceptance",
+      "skills": [
+        {
+          "name": "User story",
+          "definition": "Short account of a user goal and the benefit of achieving it.",
+          "example": "As a traveller I want to cancel early so I can release my seat."
+        },
+        {
+          "name": "Acceptance criterion",
+          "definition": "Observable condition used to judge completion.",
+          "example": "A request exactly 24 hours before departure succeeds."
+        },
+        {
+          "name": "Example mapping",
+          "definition": "Exploring rules through concrete examples and unanswered questions.",
+          "example": "The workshop sorts cancellation scenarios into rules, examples and open questions"
+        }
+      ],
+      "case": "Customers may cancel at least 24 hours before departure. Staff disagree about the exact cutoff.",
+      "diagnosis": "The phrase at least includes equality. Define the clock, timezone and timestamp used for comparison.",
+      "task": "Draft a story and examples at 23:59, 24:00 and 24:01 before departure.",
+      "solution": "As a traveller I want to cancel within the permitted period so I can release a seat. Reject 23:59, accept 24:00 and 24:01 assuming exact elapsed durations."
+    },
+    {
+      "week": 8,
+      "title": "Prioritisation",
+      "slug": "week-08-prioritisation",
+      "skills": [
+        {
+          "name": "MoSCoW",
+          "definition": "A way to separate essential, important, optional and excluded scope for a release.",
+          "example": "The team marks a working payment route as Must Have"
+        },
+        {
+          "name": "Dependency",
+          "definition": "Work or information required before another item can deliver value.",
+          "example": "Confirmation cannot be sent until a reference exists"
+        },
+        {
+          "name": "Opportunity cost",
+          "definition": "Value forgone when limited capacity is allocated elsewhere.",
+          "example": "Adding themes means delaying the reporting feature"
+        }
+      ],
+      "case": "A team has eight days. Mandatory booking takes five, confirmation three and optional themes two.",
+      "diagnosis": "The first two consume all capacity if both are essential. Adding themes requires a trade-off or more time.",
+      "task": "Create a release proposal including the impact of one day of delay.",
+      "solution": "Prioritise booking and confirmation. Defer themes. Agree contingency for a one-day slip rather than silently removing a required acceptance check."
+    },
+    {
+      "week": 9,
+      "title": "Jira and traceability",
+      "slug": "week-09-jira-and-traceability",
+      "skills": [
+        {
+          "name": "Epic",
+          "definition": "A large outcome divided into smaller deliverable work items.",
+          "example": "A large cancellation initiative includes several smaller stories"
+        },
+        {
+          "name": "Backlog",
+          "definition": "Ordered set of potential improvements and fixes.",
+          "example": "The product owner orders the work ready for future delivery"
+        },
+        {
+          "name": "Traceability",
+          "definition": "Links connecting a need to requirements, implementation and evidence.",
+          "example": "A link connects requirement N1 to test TC7"
+        }
+      ],
+      "case": "A delivered field has no known user need while a mandatory cancellation rule lacks a test.",
+      "diagnosis": "A ticket marked done does not demonstrate end-to-end coverage. Trace both forwards and backwards.",
+      "task": "Create a four-column trace for a cancellation rule using fictional Jira keys.",
+      "solution": "Link need N1 to story BOOK-12, criterion AC2 and test TC7 covering exactly 24 hours. Flag the untested rule and investigate the orphan field."
+    },
+    {
+      "week": 10,
+      "title": "Data and business rules",
+      "slug": "week-10-data-and-business-rules",
+      "skills": [
+        {
+          "name": "Data dictionary",
+          "definition": "Definitions, types and allowed meanings for business fields.",
+          "example": "A reference defines paid_at as a UTC timestamp"
+        },
+        {
+          "name": "Business rule",
+          "definition": "Policy governing a decision or allowed state.",
+          "example": "A refund is permitted only for a previously paid booking"
+        },
+        {
+          "name": "Decision table",
+          "definition": "Structured mapping of input conditions to outcomes.",
+          "example": "A grid shows the outcome for each combination of status and time"
+        }
+      ],
+      "case": "Sales counts a reservation when created. Finance counts it when paid.",
+      "diagnosis": "Both totals can be valid under different event definitions. Agree on the decision each measure supports.",
+      "task": "Define created bookings, paid bookings and refunded bookings for a daily report.",
+      "solution": "Document event timestamp, timezone, unique key and status transition for each. A booking can contribute to different event measures on different days."
+    },
+    {
+      "week": 11,
+      "title": "User acceptance testing",
+      "slug": "week-11-user-acceptance-testing",
+      "skills": [
+        {
+          "name": "UAT",
+          "definition": "Business users validating whether a change supports agreed real-world work.",
+          "example": "Front-line staff exercise the revised workflow before launch"
+        },
+        {
+          "name": "Scenario",
+          "definition": "Representative situation with a goal, starting state and expected outcome.",
+          "example": "A support agent cancels an eligible assisted booking"
+        },
+        {
+          "name": "Sign-off",
+          "definition": "Recorded decision accepting results and any documented remaining issues.",
+          "example": "The service owner records acceptance and two minor unresolved gaps"
+        }
+      ],
+      "case": "Happy-path testing passed but assisted bookings cannot be cancelled.",
+      "diagnosis": "The missing path affects a particular user group. Quantify impact and involve staff who perform that work.",
+      "task": "Write a UAT case for cancellation by a support agent.",
+      "solution": "Use an authorised agent and eligible assisted booking. Check seat release, customer notification, audit entry and no duplicate refund on a repeated request."
+    },
+    {
+      "week": 12,
+      "title": "Business case project",
+      "slug": "week-12-business-case-project",
+      "skills": [
+        {
+          "name": "Option appraisal",
+          "definition": "Comparing alternative approaches against the same criteria.",
+          "example": "The team compares three approaches against cost and adoption criteria"
+        },
+        {
+          "name": "Benefit measure",
+          "definition": "A metric tracking whether an expected improvement materialises.",
+          "example": "Monthly staff hours released are measured after launch"
+        },
+        {
+          "name": "Recommendation",
+          "definition": "A justified preferred action with evidence and uncertainties.",
+          "example": "The analyst proposes a limited pilot based on the observed delays"
+        }
+      ],
+      "case": "A proposed workflow costs £6,000 and saves an estimated 50 staff hours monthly at £20 per hour.",
+      "diagnosis": "Modelled monthly capacity value is £1,000. Real cash savings depend on whether released time reduces cost or enables other work.",
+      "task": "Prepare a one-page case comparing current operations, process changes and automation.",
+      "solution": "Simple payback is six months before ongoing costs if value is realised. Compare a smaller process pilot, include adoption risk and assign a benefit owner to review actual hours."
+    }
+  ]
+}

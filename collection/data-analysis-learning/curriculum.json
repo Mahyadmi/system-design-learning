@@ -1,0 +1,320 @@
+{
+  "repo": "data-analysis-learning",
+  "title": "Data Analysis",
+  "brand": "Data Analysis",
+  "intro": "Turn sales records into decisions using Excel, SQL, Python, Power BI and Tableau. Check every result against a small worked example.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Measurement design",
+      "slug": "week-01-measurement-design",
+      "skills": [
+        {
+          "name": "Metric",
+          "definition": "A quantity defined consistently to describe performance.",
+          "example": "The team tracks the share of visitors making a purchase"
+        },
+        {
+          "name": "Denominator",
+          "definition": "The population against which a proportion is calculated.",
+          "example": "Eligible visitors form the base of the conversion calculation"
+        },
+        {
+          "name": "Grain",
+          "definition": "The real-world observation represented by one row.",
+          "example": "One row represents an individual order line"
+        }
+      ],
+      "case": "A retailer records 300 orders from 200 buyers and 1,000 visitors.",
+      "diagnosis": "Orders per visitor is 0.30. Buyer conversion is 20% assuming buyers and visitors are distinct people over the same period.",
+      "task": "Define buyer conversion and average orders per buyer.",
+      "solution": "Use distinct buyers divided by distinct eligible visitors. Average orders per buyer is 300/200 or 1.5. Confirm the same identity rules and date window."
+    },
+    {
+      "week": 2,
+      "title": "Cleaning data",
+      "slug": "week-02-cleaning-data",
+      "skills": [
+        {
+          "name": "Duplicate",
+          "definition": "Repeated representation of the same underlying observation.",
+          "example": "The same source event is imported twice"
+        },
+        {
+          "name": "Missing value",
+          "definition": "An absent measurement whose meaning requires investigation.",
+          "example": "An order was submitted without a recorded amount"
+        },
+        {
+          "name": "Outlier",
+          "definition": "An unusually distant value relative to comparable observations.",
+          "example": "One purchase is a hundred times the usual value"
+        }
+      ],
+      "case": "Rows A £10, A £10, B blank and C £1,000 arrive in an extract.",
+      "diagnosis": "Confirm that A repeats the same event. A blank might indicate an incomplete transaction. C may be a genuine large purchase.",
+      "task": "Calculate the known total assuming A is duplicated and C verified.",
+      "solution": "Known revenue is £1,010. Retain B as unresolved and report one missing amount. Preserve the original extract and the correction log."
+    },
+    {
+      "week": 3,
+      "title": "Excel formulas",
+      "slug": "week-03-excel-formulas",
+      "skills": [
+        {
+          "name": "Relative reference",
+          "definition": "A cell reference that moves when copied to another position.",
+          "example": "B2 becomes B3 when copied down one row"
+        },
+        {
+          "name": "Absolute reference",
+          "definition": "A reference fixed with dollar signs when a formula is copied.",
+          "example": "The formula keeps $F$1 fixed wherever it moves"
+        },
+        {
+          "name": "Conditional sum",
+          "definition": "An aggregation restricted to cells meeting a condition.",
+          "example": "Only North amounts contribute to a SUMIF result"
+        }
+      ],
+      "case": "Column A holds region, B holds amount and F1 holds an agreed 10% adjustment.",
+      "diagnosis": "A copied formula should move the amount row while keeping the adjustment cell fixed.",
+      "task": "Write an adjusted amount formula and a total for North in rows 2 to 10.",
+      "solution": "Use =B2*(1+$F$1) and copy down. For original North amounts use =SUMIF(A2:A10,\"North\",B2:B10). Verify £100 becomes £110."
+    },
+    {
+      "week": 4,
+      "title": "Pivot tables",
+      "slug": "week-04-pivot-tables",
+      "skills": [
+        {
+          "name": "Row field",
+          "definition": "Category organising records into groups.",
+          "example": "Each sales region receives its own line in the pivot"
+        },
+        {
+          "name": "Value field",
+          "definition": "Measure aggregated for each group.",
+          "example": "The pivot calculates total amount within each region"
+        },
+        {
+          "name": "Refresh",
+          "definition": "Recalculating a summary from its current source data.",
+          "example": "The analyst updates the summary after adding source rows"
+        }
+      ],
+      "case": "North amounts are 10 and 30. South has 20. A pivot reports North 2 and South 1.",
+      "diagnosis": "The pivot counts records rather than summing amounts. Text-formatted numbers can cause an unexpected default aggregation.",
+      "task": "Specify the required pivot and reconcile its total.",
+      "solution": "Use region as rows and sum of numeric amount as values. Expect North 40, South 20 and total 60. Check source range and refresh after additions."
+    },
+    {
+      "week": 5,
+      "title": "SQL analysis",
+      "slug": "week-05-sql-analysis",
+      "skills": [
+        {
+          "name": "WHERE",
+          "definition": "Clause filtering individual rows before aggregation.",
+          "example": "Exclude cancelled rows before computing totals"
+        },
+        {
+          "name": "GROUP BY",
+          "definition": "Clause defining the groups used for an aggregate.",
+          "example": "Produce a separate result for every region"
+        },
+        {
+          "name": "HAVING",
+          "definition": "Clause filtering groups after aggregation.",
+          "example": "Keep only regions whose combined sales exceed a threshold"
+        }
+      ],
+      "case": "Only paid orders should count. Regions must exceed £1,000 in paid sales.",
+      "diagnosis": "Filtering individual amounts above £1,000 would miss regions with many small orders.",
+      "task": "Write the grouped query and test a region with two £600 paid orders.",
+      "solution": "SELECT region, SUM(amount) FROM orders WHERE state='paid' GROUP BY region HAVING SUM(amount)>1000. The example region qualifies at £1,200."
+    },
+    {
+      "week": 6,
+      "title": "Python and pandas",
+      "slug": "week-06-python-and-pandas",
+      "skills": [
+        {
+          "name": "Series",
+          "definition": "A labelled one-dimensional collection of values.",
+          "example": "One labelled column holds all sale amounts"
+        },
+        {
+          "name": "DataFrame",
+          "definition": "A labelled table of columns sharing a row index.",
+          "example": "A pandas table includes amount, region and payment state"
+        },
+        {
+          "name": "Boolean mask",
+          "definition": "True or false selection aligned to records.",
+          "example": "A comparison returns True for paid rows and False for others"
+        }
+      ],
+      "case": "Two paid orders have amounts 15 and 25. A cancelled order has amount 100.",
+      "diagnosis": "A total computed before filtering gives 140 instead of 40. Check types and missing values before summing.",
+      "task": "Write a pandas expression for paid sales by region.",
+      "solution": "Use df.loc[df['state']=='paid'].groupby('region', dropna=False)['amount'].sum(). Confirm the grouped total is 40 and inspect unassigned regions."
+    },
+    {
+      "week": 7,
+      "title": "Descriptive statistics",
+      "slug": "week-07-descriptive-statistics",
+      "skills": [
+        {
+          "name": "Mean",
+          "definition": "Sum divided by observation count.",
+          "example": "Divide the combined delivery time by five"
+        },
+        {
+          "name": "Median",
+          "definition": "Middle ordered value or average of the two central values.",
+          "example": "Take the third value after ordering five observations"
+        },
+        {
+          "name": "Range",
+          "definition": "Maximum minus minimum observed value.",
+          "example": "Subtract two days from the longest delay of 28 days"
+        }
+      ],
+      "case": "Five delivery times are 2, 3, 3, 4 and 28 days.",
+      "diagnosis": "The long delay raises the average well above the middle observation. Both the usual case and exceptional delay matter.",
+      "task": "Calculate all three statistics and recommend a customer-facing summary.",
+      "solution": "Mean 8 days, median 3 and range 26. State that four of five arrived within four days and investigate the delayed order. Avoid broad claims from five observations."
+    },
+    {
+      "week": 8,
+      "title": "Comparisons and experiments",
+      "slug": "week-08-comparisons-and-experiments",
+      "skills": [
+        {
+          "name": "Control group",
+          "definition": "Reference group receiving the existing experience.",
+          "example": "One set of users retains the existing design"
+        },
+        {
+          "name": "Random allocation",
+          "definition": "Assigning eligible participants by chance to reduce systematic differences.",
+          "example": "A chance process chooses which design each user receives"
+        },
+        {
+          "name": "Percentage point",
+          "definition": "Absolute difference between two percentages.",
+          "example": "A rate rising from 10% to 12% gains two of these units"
+        }
+      ],
+      "case": "Design A converts 50 of 500 users. Design B converts 60 of 500.",
+      "diagnosis": "Rates are 10% and 12%. The observed gap is two percentage points or 20% relative to A.",
+      "task": "Write a result that distinguishes observed change from causal certainty.",
+      "solution": "B showed 12% versus 10% in this sample. Check allocation, uncertainty, sample size and pre-agreed stopping criteria before recommending a rollout."
+    },
+    {
+      "week": 9,
+      "title": "Power BI models",
+      "slug": "week-09-power-bi-models",
+      "skills": [
+        {
+          "name": "Fact table",
+          "definition": "Measurements or events at a declared grain.",
+          "example": "Each sale contributes one dated transaction row"
+        },
+        {
+          "name": "Dimension table",
+          "definition": "Descriptive attributes used to filter and group facts.",
+          "example": "A product lookup supplies one category per product key"
+        },
+        {
+          "name": "Measure",
+          "definition": "A calculation evaluated in the current filter context.",
+          "example": "Revenue recalculates when the report user selects a region"
+        }
+      ],
+      "case": "The sales table contains many rows per product. A product table accidentally contains two records for one key.",
+      "diagnosis": "A one-to-many relationship needs a unique dimension key on the one side. Investigate whether the duplicate represents history.",
+      "task": "Sketch the model and write a simple DAX revenue measure.",
+      "solution": "Use unique product and date dimensions related to sales. Revenue = SUM(Sales[Amount]). Test one known product and compare the total with source data."
+    },
+    {
+      "week": 10,
+      "title": "Tableau visual analysis",
+      "slug": "week-10-tableau-visual-analysis",
+      "skills": [
+        {
+          "name": "Discrete field",
+          "definition": "A field used to form distinct headers or categories.",
+          "example": "A category creates separate headers for North and South"
+        },
+        {
+          "name": "Continuous field",
+          "definition": "A field represented across a numeric or time axis.",
+          "example": "An axis represents time advancing across months"
+        },
+        {
+          "name": "Filter",
+          "definition": "A restriction on which observations enter a view.",
+          "example": "The dashboard restricts displayed records to one year"
+        }
+      ],
+      "case": "A dashboard orders month names alphabetically and labels total sales as average sales.",
+      "diagnosis": "Month names as text lose chronological order. An incorrect aggregation changes the meaning of every point.",
+      "task": "Design a monthly trend and a region comparison for the same period.",
+      "solution": "Use an ordered month-year date axis and SUM of sales for the trend. Use region bars with the same filter and units. Reconcile totals across both views."
+    },
+    {
+      "week": 11,
+      "title": "Communicating uncertainty",
+      "slug": "week-11-communicating-uncertainty",
+      "skills": [
+        {
+          "name": "Sample size",
+          "definition": "Number of observations supporting an estimate.",
+          "example": "Only ten people answered the question"
+        },
+        {
+          "name": "Selection bias",
+          "definition": "Systematic difference between included observations and the target population.",
+          "example": "Only the most frequent users were invited"
+        },
+        {
+          "name": "Sensitivity analysis",
+          "definition": "Repeating a result under alternative plausible assumptions.",
+          "example": "The team recalculates the result under five additional negative responses"
+        }
+      ],
+      "case": "Eight of ten survey respondents prefer a feature. Only frequent users were invited.",
+      "diagnosis": "The result describes this group. Less frequent users may have different needs and the sample is small.",
+      "task": "Write an executive summary and model five additional negative responses.",
+      "solution": "Eight of ten frequent-user respondents preferred it. With five more negative responses the result becomes 8/15 or 53.3%. Recruit across usage levels before generalising."
+    },
+    {
+      "week": 12,
+      "title": "Analytics portfolio project",
+      "slug": "week-12-analytics-portfolio-project",
+      "skills": [
+        {
+          "name": "KPI",
+          "definition": "A measure linked to a specific operating decision.",
+          "example": "Repeat purchase rate informs whether to renew the retention campaign"
+        },
+        {
+          "name": "Reconciliation",
+          "definition": "Explaining differences between independently calculated totals.",
+          "example": "A source total is compared with the dashboard after refunds"
+        },
+        {
+          "name": "Recommendation",
+          "definition": "A proposed action tied to evidence, limits and a follow-up test.",
+          "example": "The analyst proposes a product-mix review before changing sales targets"
+        }
+      ],
+      "case": "North has 100 orders worth £4,000. South has 50 worth £3,000. Leadership wants to know which region performs better.",
+      "diagnosis": "North leads total revenue while South has higher average order value. The relevant metric depends on the decision.",
+      "task": "Prepare a dashboard specification with regional revenue, average order value and a next investigation.",
+      "solution": "Show £40 North, £60 South and £46.67 overall from £7,000 divided by 150. Compare product mix and margins before attributing performance to staff."
+    }
+  ]
+}
