@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Mahyad Mirzabagheri">
+<meta name="description" content="Design a growing booking platform. Estimate capacity, choose data boundaries and reason about failure, recovery and cost.">
+<title>System Design · Mahyad Mirzabagheri</title>
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body data-course="system-design-learning">
+<header class="topbar"><div class="wrap"><a class="brand" href="./">System Design <span>Learning</span></a>
+<a class="toplink" href="https://mahyad.uk/">Portfolio ↗</a></div></header>
+<main class="wrap">
+<section class="hero"><h1>System Design</h1><p>Design a growing booking platform. Estimate capacity, choose data boundaries and reason about failure, recovery and cost.</p></section>
+<section class="card today"><p class="kicker">Today’s lesson</p><h2 id="today-title">Week 1</h2><p id="today-week" class="small"></p><a class="btn" id="today-link" href="lessons/week-01-requirements-and-constraints.html">Start activity →</a></section><section class="card "><h2>Your progress</h2>
+<div class="progress"><div id="progress-bar"></div></div><p class="small" id="progress-text"></p><p id="save-status" class="small">Your answers and completion are saved in this browser on this device. Use fictional examples and leave out private data.</p><button class="btn secondary" id="download">Download course notes</button></section>
+<section class="card "><h2>The twelve-week plan</h2>
+<p>Each chapter has five daily activities. Study three concepts, work through a case and complete a project. Test yourself with the quiz at the end of the chapter.</p><div id="weeks" class="weeks"><details class="week"><summary><span>Week 1 · Requirements and constraints</span><span class="badge">0/5</span></summary><ol>
+<li data-day="1"><span class="dot ready"></span><a href="lessons/week-01-requirements-and-constraints.html#day-1">Day 1 · Functional requirement</a></li>
+<li data-day="2"><span class="dot ready"></span><a href="lessons/week-01-requirements-and-constraints.html#day-2">Day 2 · Quality attribute</a></li>
+<li data-day="3"><span class="dot ready"></span><a href="lessons/week-01-requirements-and-constraints.html#day-3">Day 3 · Constraint</a></li>
+<li data-day="4"><span class="dot ready"></span><a href="lessons/week-01-requirements-and-constraints.html#day-4">Day 4 · Case review · Requirements and constraints</a></li>
+<li data-day="5"><span class="dot ready"></span><a href="lessons/week-01-requirements-and-constraints.html#day-5">Day 5 · Practice project · Requirements and constraints</a></li>
+</ol></details>
+<details class="week"><summary><span>Week 2 · Capacity estimation</span><span class="badge">0/5</span></summary><ol>
+<li data-day="6"><span class="dot ready"></span><a href="lessons/week-02-capacity-estimation.html#day-6">Day 6 · Request rate</a></li>
+<li data-day="7"><span class="dot ready"></span><a href="lessons/week-02-capacity-estimation.html#day-7">Day 7 · Peak factor</a></li>
+<li data-day="8"><span class="dot ready"></span><a href="lessons/week-02-capacity-estimation.html#day-8">Day 8 · Concurrency</a></li>
+<li data-day="9"><span class="dot ready"></span><a href="lessons/week-02-capacity-estimation.html#day-9">Day 9 · Case review · Capacity estimation</a></li>
+<li data-day="10"><span class="dot ready"></span><a href="lessons/week-02-capacity-estimation.html#day-10">Day 10 · Practice project · Capacity estimation</a></li>
+</ol></details>
+<details class="week"><summary><span>Week 3 · Service boundaries</span><span class="badge">0/5</span></summary><ol>
+<li data-day="11"><span class="dot ready"></span><a href="lessons/week-03-service-boundaries.html#day-11">Day 11 · Monolith</a></li>
+<li data-day="12"><span class="dot ready"></span><a href="lessons/week-03-service-boundaries.html#day-12">Day 12 · Microservice</a></li>
+<li data-day="13"><span class="dot ready"></span><a href="lessons/week-03-service-boundaries.html#day-13">Day 13 · Coupling</a></li>
+<li data-day="14"><span class="dot ready"></span><a href="lessons/week-03-service-boundaries.html#day-14">Day 14 · Case review · Service boundaries</a></li>
+<li data-day="15"><span class="dot ready"></span><a href="lessons/week-03-service-boundaries.html#day-15">Day 15 · Practice project · Service boundaries</a></li>
+</ol></details>
+<details class="week"><summary><span>Week 4 · Load distribution</span><span class="badge">0/5</span></summary><ol>
+<li data-day="16"><span class="dot ready"></span><a href="lessons/week-04-load-distribution.html#day-16">Day 16 · Load balancer</a></li>
+<li data-day="17"><span class="dot ready"></span><a href="lessons/week-04-load-distribution.html#day-17">Day 17 · Health check</a></li>
+<li data-day="18"><span class="dot ready"></span><a href="lessons/week-04-load-distribution.html#day-18">Day 18 · Stateless handler</a></li>
+<li data-day="19"><span class="dot ready"></span><a href="lessons/week-04-load-distribution.html#day-19">Day 19 · Case review · Load distribution</a></li>
+<li data-day="20"><span class="dot ready"></span><a href="lessons/week-04-load-distribution.html#day-20">Day 20 · Practice project · Load distribution</a></li>
+</ol></details>
+<details class="week"><summary><span>Week 5 · Caching strategies</span><span class="badge">0/5</span></summary><ol>
+<li data-day="21"><span class="dot ready"></span><a href="lessons/week-05-caching-strategies.html#day-21">Day 21 · Cache-aside</a></li>
+<li data-day="22"><span class="dot ready"></span><a href="lessons/week-05-caching-strategies.html#day-22">Day 22 · Expiry</a></li>
+<li data-day="23"><span class="dot ready"></span><a href="lessons/week-05-caching-strategies.html#day-23">Day 23 · Invalidation</a></li>
+<li data-day="24"><span class="dot ready"></span><a href="lessons/week-05-caching-strategies.html#day-24">Day 24 · Case review · Caching strategies</a></li>
+<li data-day="25"><span class="dot ready"></span><a href="lessons/week-05-caching-strategies.html#day-25">Day 25 · Practice project · Caching strategies</a></li>
+</ol></details>
+<details class="week"><summary><span>Week 6 · Consistency and replication</span><span class="badge">0/5</span></summary><ol>
+<li data-day="26"><span class="dot ready"></span><a href="lessons/week-06-consistency-and-replication.html#day-26">Day 26 · Replica</a></li>
+<li data-day="27"><span class="dot ready"></span><a href="lessons/week-06-consistency-and-replication.html#day-27">Day 27 · Replication lag</a></li>
+<li data-day="28"><span class="dot ready"></span><a href="lessons/week-06-consistency-and-replication.html#day-28">Day 28 · Read-your-writes</a></li>
+<li data-day="29"><span class="dot ready"></span><a href="lessons/week-06-consistency-and-replication.html#day-29">Day 29 · Case review · Consistency and replication</a></li>
+<li data-day="30"><span class="dot ready"></span><a href="lessons/week-06-consistency-and-replication.html#day-30">Day 30 · Practice project · Consistency and replication</a></li>
+</ol></details>
+<details class="week"><summary><span>Week 7 · Partitioning</span><span class="badge">0/5</span></summary><ol>
+<li data-day="31"><span class="dot ready"></span><a href="lessons/week-07-partitioning.html#day-31">Day 31 · Shard</a></li>
+<li data-day="32"><span class="dot ready"></span><a href="lessons/week-07-partitioning.html#day-32">Day 32 · Partition key</a></li>
+<li data-day="33"><span class="dot ready"></span><a href="lessons/week-07-partitioning.html#day-33">Day 33 · Hot partition</a></li>
+<li data-day="34"><span class="dot ready"></span><a href="lessons/week-07-partitioning.html#day-34">Day 34 · Case review · Partitioning</a></li>
+<li data-day="35"><span class="dot ready"></span><a href="lessons/week-07-partitioning.html#day-35">Day 35 · Practice project · Partitioning</a></li>
+</ol></details>
+<details class="week"><summary><span>Week 8 · Queues and backpressure</span><span class="badge">0/5</span></summary><ol>
+<li data-day="36"><span class="dot ready"></span><a href="lessons/week-08-queues-and-backpressure.html#day-36">Day 36 · Producer</a></li>
+<li data-day="37"><span class="dot ready"></span><a href="lessons/week-08-queues-and-backpressure.html#day-37">Day 37 · Consumer</a></li>
+<li data-day="38"><span class="dot ready"></span><a href="lessons/week-08-queues-and-backpressure.html#day-38">Day 38 · Backpressure</a></li>
+<li data-day="39"><span class="dot ready"></span><a href="lessons/week-08-queues-and-backpressure.html#day-39">Day 39 · Case review · Queues and backpressure</a></li>
+<li data-day="40"><span class="dot ready"></span><a href="lessons/week-08-queues-and-backpressure.html#day-40">Day 40 · Practice project · Queues and backpressure</a></li>
+</ol></details>
+<details class="week"><summary><span>Week 9 · Reliable APIs</span><span class="badge">0/5</span></summary><ol>
+<li data-day="41"><span class="dot ready"></span><a href="lessons/week-09-reliable-apis.html#day-41">Day 41 · Timeout</a></li>
+<li data-day="42"><span class="dot ready"></span><a href="lessons/week-09-reliable-apis.html#day-42">Day 42 · Retry budget</a></li>
+<li data-day="43"><span class="dot ready"></span><a href="lessons/week-09-reliable-apis.html#day-43">Day 43 · Idempotency</a></li>
+<li data-day="44"><span class="dot ready"></span><a href="lessons/week-09-reliable-apis.html#day-44">Day 44 · Case review · Reliable APIs</a></li>
+<li data-day="45"><span class="dot ready"></span><a href="lessons/week-09-reliable-apis.html#day-45">Day 45 · Practice project · Reliable APIs</a></li>
+</ol></details>
+<details class="week"><summary><span>Week 10 · Observability</span><span class="badge">0/5</span></summary><ol>
+<li data-day="46"><span class="dot ready"></span><a href="lessons/week-10-observability.html#day-46">Day 46 · Metric</a></li>
+<li data-day="47"><span class="dot ready"></span><a href="lessons/week-10-observability.html#day-47">Day 47 · Trace</a></li>
+<li data-day="48"><span class="dot ready"></span><a href="lessons/week-10-observability.html#day-48">Day 48 · Log</a></li>
+<li data-day="49"><span class="dot ready"></span><a href="lessons/week-10-observability.html#day-49">Day 49 · Case review · Observability</a></li>
+<li data-day="50"><span class="dot ready"></span><a href="lessons/week-10-observability.html#day-50">Day 50 · Practice project · Observability</a></li>
+</ol></details>
+<details class="week"><summary><span>Week 11 · Availability engineering</span><span class="badge">0/5</span></summary><ol>
+<li data-day="51"><span class="dot ready"></span><a href="lessons/week-11-availability-engineering.html#day-51">Day 51 · Service indicator</a></li>
+<li data-day="52"><span class="dot ready"></span><a href="lessons/week-11-availability-engineering.html#day-52">Day 52 · Service objective</a></li>
+<li data-day="53"><span class="dot ready"></span><a href="lessons/week-11-availability-engineering.html#day-53">Day 53 · Error budget</a></li>
+<li data-day="54"><span class="dot ready"></span><a href="lessons/week-11-availability-engineering.html#day-54">Day 54 · Case review · Availability engineering</a></li>
+<li data-day="55"><span class="dot ready"></span><a href="lessons/week-11-availability-engineering.html#day-55">Day 55 · Practice project · Availability engineering</a></li>
+</ol></details>
+<details class="week"><summary><span>Week 12 · Architecture interview project</span><span class="badge">0/5</span></summary><ol>
+<li data-day="56"><span class="dot ready"></span><a href="lessons/week-12-architecture-interview-project.html#day-56">Day 56 · Single point of failure</a></li>
+<li data-day="57"><span class="dot ready"></span><a href="lessons/week-12-architecture-interview-project.html#day-57">Day 57 · Trade-off</a></li>
+<li data-day="58"><span class="dot ready"></span><a href="lessons/week-12-architecture-interview-project.html#day-58">Day 58 · Failover</a></li>
+<li data-day="59"><span class="dot ready"></span><a href="lessons/week-12-architecture-interview-project.html#day-59">Day 59 · Case review · Architecture interview project</a></li>
+<li data-day="60"><span class="dot ready"></span><a href="lessons/week-12-architecture-interview-project.html#day-60">Day 60 · Final project · Architecture interview project</a></li>
+</ol></details>
+</div></section>
+<section class="card "><h2>Further reading</h2>
+<ul><li><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/">Azure architecture patterns</a></li><li><a href="https://sre.google/sre-book/table-of-contents/">Google Site Reliability Engineering</a></li></ul></section>
+<section class="card "><h2>More learning sites</h2>
+<ul><li><a href="https://mahyad.uk/linux-learning/">Linux &amp; System Administration</a></li><li><a href="https://mahyad.uk/devops-learning/">DevOps &amp; Platform Engineering</a></li><li><a href="https://mahyad.uk/cloud-learning/">Cloud Learning</a></li><li><a href="https://mahyad.uk/software-engineering-learning/">Software Engineering Learning</a></li></ul></section>
+
+</main>
+<footer>Built by Mahyad Mirzabagheri · <a href="https://github.com/Mahyadmi/system-design-learning">Source on GitHub</a></footer>
+<script src="./assets/app.js"></script>
+</body>
+</html>

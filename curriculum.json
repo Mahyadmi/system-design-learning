@@ -1,0 +1,320 @@
+{
+  "repo": "system-design-learning",
+  "title": "System Design",
+  "brand": "System Design",
+  "intro": "Design a growing booking platform. Estimate capacity, choose data boundaries and reason about failure, recovery and cost.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Requirements and constraints",
+      "slug": "week-01-requirements-and-constraints",
+      "skills": [
+        {
+          "name": "Functional requirement",
+          "definition": "An operation the system must support.",
+          "example": "A buyer can reserve one available seat"
+        },
+        {
+          "name": "Quality attribute",
+          "definition": "A measurable property such as response time or availability.",
+          "example": "95% of requests must complete within the agreed time"
+        },
+        {
+          "name": "Constraint",
+          "definition": "A limit on a design choice such as budget or data location.",
+          "example": "All processing must fit the existing operating budget"
+        }
+      ],
+      "case": "Customers must book a seat quickly and the same seat cannot be sold twice.",
+      "diagnosis": "Quickly needs a percentile, operation and workload. Uniqueness is a correctness requirement even under concurrent requests.",
+      "task": "Write three acceptance criteria for a booking endpoint.",
+      "solution": "Require an identifiable reservation, at most one active owner per event and seat, and an agreed p95 latency under a stated request rate."
+    },
+    {
+      "week": 2,
+      "title": "Capacity estimation",
+      "slug": "week-02-capacity-estimation",
+      "skills": [
+        {
+          "name": "Request rate",
+          "definition": "Number of requests arriving per unit time.",
+          "example": "The endpoint receives 100 calls per second"
+        },
+        {
+          "name": "Peak factor",
+          "definition": "Ratio of peak demand to typical demand.",
+          "example": "The lunchtime peak is ten times average traffic"
+        },
+        {
+          "name": "Concurrency",
+          "definition": "Number of operations active at the same time.",
+          "example": "Twenty requests are in flight at the same instant"
+        }
+      ],
+      "case": "A service handles 864,000 requests daily. Peak rate is ten times the daily average.",
+      "diagnosis": "Average is 10 requests per second. Peak is 100. With stable 0.2-second mean duration roughly 20 requests are in flight at peak.",
+      "task": "Repeat the estimate at 0.5 seconds per request and name a limitation.",
+      "solution": "Expect about 50 concurrent requests in steady state. Bursts, queues and tail latency can require additional capacity. Measure with realistic traffic."
+    },
+    {
+      "week": 3,
+      "title": "Service boundaries",
+      "slug": "week-03-service-boundaries",
+      "skills": [
+        {
+          "name": "Monolith",
+          "definition": "An application released as a single deployable unit.",
+          "example": "One build contains the booking, inventory and email code"
+        },
+        {
+          "name": "Microservice",
+          "definition": "An independently deployable service owning a focused capability.",
+          "example": "The notification team can release its service independently"
+        },
+        {
+          "name": "Coupling",
+          "definition": "Degree to which a change in one component forces changes elsewhere.",
+          "example": "Changing inventory requires simultaneous releases across five components"
+        }
+      ],
+      "case": "A three-person team deploys five services together for every booking change.",
+      "diagnosis": "The deployment pattern suggests shared assumptions or tightly linked data. Identify boundaries that actually allow independent work.",
+      "task": "Compare keeping booking and inventory together with extracting email delivery.",
+      "solution": "Seat allocation benefits from one transaction. Email can consume a committed event and retry separately. Start with a clear interface and extract only if operations justify it."
+    },
+    {
+      "week": 4,
+      "title": "Load distribution",
+      "slug": "week-04-load-distribution",
+      "skills": [
+        {
+          "name": "Load balancer",
+          "definition": "A component routing requests across eligible instances.",
+          "example": "A gateway distributes requests across three healthy servers"
+        },
+        {
+          "name": "Health check",
+          "definition": "A signal used to decide whether a target can receive requests.",
+          "example": "A periodic application check removes an unready target from rotation"
+        },
+        {
+          "name": "Stateless handler",
+          "definition": "A handler whose next request need not return to the same instance.",
+          "example": "A request succeeds on any replica because its session is external"
+        }
+      ],
+      "case": "Users lose baskets when one web instance restarts.",
+      "diagnosis": "Session data stored only on that instance disappears. Sticky routing cannot recover data after failure.",
+      "task": "Draw a three-instance service that preserves baskets during a restart.",
+      "solution": "Store basket state behind a shared durable interface. Remove unready targets, route a test session across instances and verify the basket after one disappears."
+    },
+    {
+      "week": 5,
+      "title": "Caching strategies",
+      "slug": "week-05-caching-strategies",
+      "skills": [
+        {
+          "name": "Cache-aside",
+          "definition": "Reading the cache first and populating it from storage after a miss.",
+          "example": "On a miss the handler fetches the product and stores a local copy"
+        },
+        {
+          "name": "Expiry",
+          "definition": "Time after which a cached entry is no longer usable under its policy.",
+          "example": "A price entry stops being usable after 60 seconds"
+        },
+        {
+          "name": "Invalidation",
+          "definition": "Explicitly removing or superseding a cached value after change.",
+          "example": "A sale explicitly clears the affected seat-map entry"
+        }
+      ],
+      "case": "A seat map is cached for 60 seconds. A seat sells just after the page loads.",
+      "diagnosis": "Availability may appear stale for almost a minute. The final reservation must check the authoritative store.",
+      "task": "Design cache behaviour for the map and transaction behaviour for purchase.",
+      "solution": "Expire or invalidate map entries after sale. Enforce uniqueness at commit and explain conflicts to users. Measure stale selections separately from page speed."
+    },
+    {
+      "week": 6,
+      "title": "Consistency and replication",
+      "slug": "week-06-consistency-and-replication",
+      "skills": [
+        {
+          "name": "Replica",
+          "definition": "A maintained copy of data used for availability or read capacity.",
+          "example": "A secondary database serves browsing traffic"
+        },
+        {
+          "name": "Replication lag",
+          "definition": "Delay between an update and its appearance on another copy.",
+          "example": "A new row appears on the secondary three seconds after commit"
+        },
+        {
+          "name": "Read-your-writes",
+          "definition": "A guarantee that a client can observe its own completed change.",
+          "example": "A buyer immediately sees the reservation they just completed"
+        }
+      ],
+      "case": "A booking succeeds but the confirmation page reads an older replica and reports no booking.",
+      "diagnosis": "An immediate read can precede replication. More replicas alone do not guarantee visibility.",
+      "task": "Propose a narrow read strategy for confirmations and a separate one for browsing.",
+      "solution": "Return committed details and route immediate confirmation reads to a sufficiently current source. Serve less sensitive browsing from replicas with a defined lag budget."
+    },
+    {
+      "week": 7,
+      "title": "Partitioning",
+      "slug": "week-07-partitioning",
+      "skills": [
+        {
+          "name": "Shard",
+          "definition": "A separately managed subset of a larger dataset.",
+          "example": "One database owns the seats in sections A through F"
+        },
+        {
+          "name": "Partition key",
+          "definition": "Value used to choose the destination for a record.",
+          "example": "A section identifier determines where to store the seat"
+        },
+        {
+          "name": "Hot partition",
+          "definition": "A subset receiving a disproportionate share of traffic.",
+          "example": "One section receives most requests while other sections stay idle"
+        }
+      ],
+      "case": "One concert attracts 80% of purchases. Events are partitioned by event ID.",
+      "diagnosis": "All demand for the popular event lands together. Splitting by section may spread load while complicating cross-section bookings.",
+      "task": "Compare event-only and event-plus-section routing for a group booking.",
+      "solution": "Event-only simplifies a single transaction. Section routing improves parallelism but needs a plan for requests spanning sections. Test skew with the busiest event."
+    },
+    {
+      "week": 8,
+      "title": "Queues and backpressure",
+      "slug": "week-08-queues-and-backpressure",
+      "skills": [
+        {
+          "name": "Producer",
+          "definition": "Component submitting work for later processing.",
+          "example": "Checkout submits an email task"
+        },
+        {
+          "name": "Consumer",
+          "definition": "Worker taking and completing queued tasks.",
+          "example": "A worker retrieves the task and sends a receipt"
+        },
+        {
+          "name": "Backpressure",
+          "definition": "Limiting incoming work to protect constrained downstream resources.",
+          "example": "The upstream service slows submissions while the queue is full"
+        }
+      ],
+      "case": "120 jobs arrive per second. Four workers each process 25 jobs per second.",
+      "diagnosis": "The queue grows by 20 jobs per second, or 1,200 per minute. Adding workers helps only while dependencies can sustain them.",
+      "task": "Compute the drain time for 1,200 queued jobs after raising capacity to 150 per second.",
+      "solution": "With arrivals still at 120, net drain is 30 per second. Allow 40 seconds under steady rates. Track oldest age and downstream saturation."
+    },
+    {
+      "week": 9,
+      "title": "Reliable APIs",
+      "slug": "week-09-reliable-apis",
+      "skills": [
+        {
+          "name": "Timeout",
+          "definition": "Bound on how long a caller waits for a result.",
+          "example": "A caller stops waiting after three seconds"
+        },
+        {
+          "name": "Retry budget",
+          "definition": "Limit on repeat work permitted during failures.",
+          "example": "A client permits at most two additional attempts"
+        },
+        {
+          "name": "Idempotency",
+          "definition": "A repeated request having the same intended effect as one request.",
+          "example": "Repeating a completed reservation request returns its original result"
+        }
+      ],
+      "case": "A booking commits before the client times out. A retry creates another charge.",
+      "diagnosis": "A timeout describes the caller’s knowledge. It does not prove the server rolled back.",
+      "task": "Design a request record for safe retries and mismatched payloads.",
+      "solution": "Scope a stable key to the caller and request, store the original result and reject conflicting payloads. Limit attempts and reconcile uncertain payment outcomes."
+    },
+    {
+      "week": 10,
+      "title": "Observability",
+      "slug": "week-10-observability",
+      "skills": [
+        {
+          "name": "Metric",
+          "definition": "Numeric signal summarising behaviour over time.",
+          "example": "A dashboard plots failed purchases per minute"
+        },
+        {
+          "name": "Trace",
+          "definition": "Linked operations associated with one request.",
+          "example": "A timeline follows one request across three services"
+        },
+        {
+          "name": "Log",
+          "definition": "Timestamped event with diagnostic context.",
+          "example": "A single timestamped entry records a declined operation"
+        }
+      ],
+      "case": "Checkout takes 1,200 ms. Its payment span takes 950 ms and stock lookup takes 80 ms.",
+      "diagnosis": "Payment dominates this trace. Compare equivalent requests and confirm how common the delay is before prioritising a fix.",
+      "task": "Write an investigation sequence using all three signals.",
+      "solution": "Measure slow-request proportion, compare slow and fast traces, then use correlated logs to explain retries or dependency delays. Verify the same percentile after intervention."
+    },
+    {
+      "week": 11,
+      "title": "Availability engineering",
+      "slug": "week-11-availability-engineering",
+      "skills": [
+        {
+          "name": "Service indicator",
+          "definition": "Observed measure of user-facing service quality.",
+          "example": "The observed proportion of successful checkouts this week"
+        },
+        {
+          "name": "Service objective",
+          "definition": "Target for the indicator over a defined period.",
+          "example": "The team aims for 99.9% success over a month"
+        },
+        {
+          "name": "Error budget",
+          "definition": "Amount of unsuccessful service consistent with the target.",
+          "example": "500 failures are permitted in a fixed sample of 500,000 requests"
+        }
+      ],
+      "case": "The monthly goal is 99.9% successful requests. There are 500,000 eligible requests and 420 failures.",
+      "diagnosis": "The allowed total is 500 failures for this fixed sample. Eighty remain.",
+      "task": "Model a further 100 failures with the same denominator and recommend a response.",
+      "solution": "At 520 failures the budget is exceeded by 20. Review affected journeys, defer risky changes under the agreed policy and verify mitigation with live outcomes."
+    },
+    {
+      "week": 12,
+      "title": "Architecture interview project",
+      "slug": "week-12-architecture-interview-project",
+      "skills": [
+        {
+          "name": "Single point of failure",
+          "definition": "One dependency whose loss prevents the intended operation.",
+          "example": "The only database instance goes offline and all bookings stop"
+        },
+        {
+          "name": "Trade-off",
+          "definition": "A stated benefit obtained at a particular cost or limitation.",
+          "example": "Fresher seat maps require more frequent reads from the database"
+        },
+        {
+          "name": "Failover",
+          "definition": "Moving a workload to a working alternative after a failure.",
+          "example": "A standby takes over when the active database becomes unavailable"
+        }
+      ],
+      "case": "A launch expects 100 bookings per second. Email may lag but seating must stay correct.",
+      "diagnosis": "Keep seat allocation and the notification record in one transaction. Send mail asynchronously so a provider outage cannot undo a booking.",
+      "task": "Submit a request diagram, capacity calculation and failure walkthrough for two buyers requesting the same seat.",
+      "solution": "Route through healthy handlers to a transactional store enforcing event and seat uniqueness. Return a conflict to one buyer. Retry email with a stable ID and test database failover before claiming availability."
+    }
+  ]
+}

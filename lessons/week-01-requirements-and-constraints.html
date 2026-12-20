@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Mahyad Mirzabagheri">
+<meta name="description" content="Design a growing booking platform. Estimate capacity, choose data boundaries and reason about failure, recovery and cost.">
+<title>Week 1 · Requirements and constraints · System Design · Mahyad Mirzabagheri</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-course="system-design-learning">
+<header class="topbar"><div class="wrap"><a class="brand" href="../">System Design <span>Learning</span></a>
+<a class="toplink" href="../">All lessons</a></div></header>
+<main class="wrap">
+<section class="lesson-head"><p class="kicker">Week 1 · Days 1–5</p><h1>Requirements and constraints</h1><div class="meta"><span class="badge">System Design</span><span class="badge">5 activities</span></div></section><section class="card tldr"><h2>This week’s case</h2>
+<p>Customers must book a seat quickly and the same seat cannot be sold twice.</p></section>
+<section class="card diagram"><h2>Three key ideas</h2>
+<svg role="img" aria-label="Functional requirement, Quality attribute, Constraint" viewBox="0 0 360 244"><rect x="8" y="9" width="344" height="64" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="36" cy="41" r="15" fill="#0f7b6c"/><text x="36" y="46" fill="white" text-anchor="middle" font-size="15">1</text><text x="63" y="46" fill="#1b2333" font-weight="700" font-size="15">Functional requirement</text><path d="M180 74v15" stroke="#8a94a6" stroke-width="2"/><rect x="8" y="90" width="344" height="64" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="36" cy="122" r="15" fill="#0f7b6c"/><text x="36" y="127" fill="white" text-anchor="middle" font-size="15">2</text><text x="63" y="127" fill="#1b2333" font-weight="700" font-size="15">Quality attribute</text><path d="M180 155v15" stroke="#8a94a6" stroke-width="2"/><rect x="8" y="171" width="344" height="64" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="36" cy="203" r="15" fill="#1f8a4c"/><text x="36" y="208" fill="white" text-anchor="middle" font-size="15">3</text><text x="63" y="208" fill="#1b2333" font-weight="700" font-size="15">Constraint</text></svg></section>
+<section class="card " id="day-1" data-day="1"><p class="kicker">Day 1</p><h2>Functional requirement</h2>
+<p>An operation the system must support.</p><h3>Worked example</h3><p>A buyer can reserve one available seat</p><label>Explain Functional requirement in everyday language. Give a second example from the case or a similar situation.<textarea rows="4" placeholder="Your notes for Day 1"></textarea></label><button class="btn done">Mark activity as done</button></section>
+<section class="card " id="day-2" data-day="2"><p class="kicker">Day 2</p><h2>Quality attribute</h2>
+<p>A measurable property such as response time or availability.</p><h3>Worked example</h3><p>95% of requests must complete within the agreed time</p><label>Compare Quality attribute with Functional requirement. What clue in each example tells you which term fits?<textarea rows="4" placeholder="Your notes for Day 2"></textarea></label><button class="btn done">Mark activity as done</button></section>
+<section class="card " id="day-3" data-day="3"><p class="kicker">Day 3</p><h2>Constraint</h2>
+<p>A limit on a design choice such as budget or data location.</p><h3>Worked example</h3><p>All processing must fit the existing operating budget</p><label>Connect Constraint to the other two ideas. What would you need to check before using it in this case?<textarea rows="4" placeholder="Your notes for Day 3"></textarea></label><button class="btn done">Mark activity as done</button></section>
+<section class="card " id="day-4" data-day="4"><p class="kicker">Day 4</p><h2>Case review · Requirements and constraints</h2>
+<p>Customers must book a seat quickly and the same seat cannot be sold twice.</p><details><summary>Show the reasoning</summary><p>Quickly needs a percentile, operation and workload. Uniqueness is a correctness requirement even under concurrent requests.</p></details><label>Separate what you know from what you infer. Explain your conclusion, then compare it with the reasoning above.<textarea rows="4" placeholder="Your notes for Day 4"></textarea></label><button class="btn done">Mark activity as done</button></section>
+<section class="card lab" id="day-5" data-day="5"><p class="kicker">Day 5</p><h2>Practice project · Requirements and constraints</h2>
+<h3>Scenario</h3><p>Customers must book a seat quickly and the same seat cannot be sold twice.</p><h3>Your assignment</h3><p>Write three acceptance criteria for a booking endpoint.</p><p>Draw the components and mark the operation or decision that must remain correct during failure.</p><details><summary>Compare with a worked answer</summary><p>Require an identifiable reservation, at most one active owner per event and seat, and an agreed p95 latency under a stated request rate.</p></details><label>Write your solution and one check that could reveal a mistake.<textarea rows="4" placeholder="Your notes for Day 5"></textarea></label><button class="btn done">Mark activity as done</button></section>
+<section class="card say"><h2>Interview practice</h2>
+<p>Which design assumption would you test first if demand doubled?</p><blockquote>Quantify the workload where possible and identify the cost of your preferred design.</blockquote></section>
+<section class="card "><h2>Quick quiz</h2>
+<div class="q"><p>1. Which concept does this example illustrate?</p><p>All processing must fit the existing operating budget</p><button class="opt">Functional requirement</button><button class="opt" data-right>Constraint</button><button class="opt">Quality attribute</button><div class="why" aria-live="polite">Constraint — A limit on a design choice such as budget or data location. All processing must fit the existing operating budget</div></div>
+<div class="q"><p>2. Which term fits this definition?</p><p>A measurable property such as response time or availability.</p><button class="opt">Functional requirement</button><button class="opt" data-right>Quality attribute</button><button class="opt">Constraint</button><div class="why" aria-live="polite">Quality attribute — A measurable property such as response time or availability. 95% of requests must complete within the agreed time</div></div>
+<div class="q"><p>3. Which concept does this example illustrate?</p><p>A buyer can reserve one available seat</p><button class="opt">Quality attribute</button><button class="opt">Constraint</button><button class="opt" data-right>Functional requirement</button><div class="why" aria-live="polite">Functional requirement — An operation the system must support. A buyer can reserve one available seat</div></div>
+<div class="q"><p>4. Which term fits this definition?</p><p>An operation the system must support.</p><button class="opt" data-right>Functional requirement</button><button class="opt">Quality attribute</button><button class="opt">Constraint</button><div class="why" aria-live="polite">Functional requirement — An operation the system must support. A buyer can reserve one available seat</div></div>
+<div class="q"><p>5. Which concept does this example illustrate?</p><p>95% of requests must complete within the agreed time</p><button class="opt">Constraint</button><button class="opt" data-right>Quality attribute</button><button class="opt">Functional requirement</button><div class="why" aria-live="polite">Quality attribute — A measurable property such as response time or availability. 95% of requests must complete within the agreed time</div></div>
+<div class="q"><p>6. Which term fits this definition?</p><p>A limit on a design choice such as budget or data location.</p><button class="opt">Quality attribute</button><button class="opt" data-right>Constraint</button><button class="opt">Functional requirement</button><div class="why" aria-live="polite">Constraint — A limit on a design choice such as budget or data location. All processing must fit the existing operating budget</div></div>
+<p id="score" role="status"></p><button id="retry" class="btn secondary">Retry quiz</button></section>
+<section class="card "><h2>Your progress</h2>
+<div class="progress"><div id="progress-bar"></div></div><p class="small" id="progress-text"></p><p id="save-status" class="small">Your answers and completion are saved in this browser on this device. Use fictional examples and leave out private data.</p><button class="btn secondary" id="download">Download course notes</button></section>
+<section class="card "><h2>Further reading</h2>
+<ul><li><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/">Azure architecture patterns</a></li><li><a href="https://sre.google/sre-book/table-of-contents/">Google Site Reliability Engineering</a></li></ul></section>
+<nav class="lesson-nav"><a href="../">← All lessons</a><a href="week-02-capacity-estimation.html">Capacity estimation →</a></nav>
+</main>
+<footer>Built by Mahyad Mirzabagheri · <a href="https://github.com/Mahyadmi/system-design-learning">Source on GitHub</a></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
